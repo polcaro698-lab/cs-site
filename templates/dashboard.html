@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — CS2 Analyst</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+        CS2 Analyst
+    </div>
+
+    <div class="menu">
+        <a href="#">Главная</a>
+        <a href="#">Мои демки</a>
+        <a href="#">Отчёты</a>
+        <a href="#">Настройки</a>
+        <a href="/logout">Выйти</a>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <div>
+            <h1>Личный кабинет</h1>
+            <p>Добро пожаловать обратно</p>
+        </div>
+
+        <div class="user">
+
+            {% if user.avatar %}
+                <img src="{{ user.avatar }}">
+            {% endif %}
+
+            <div>
+                <strong>{{ user.nickname }}</strong>
+                <div>Steam ID: {{ user.steam_id }}</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Загружено демок</h3>
+            <div class="value">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Создано отчётов</h3>
+            <div class="value">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Средняя оценка</h3>
+            <div class="value">—</div>
+        </div>
+
+    </div>
+
+    <div class="upload-card">
+
+        <h2>Загрузить новую демку</h2>
+
+        <p>
+            Получите подробный анализ,
+            персональные рекомендации
+            и советы по улучшению игры.
+        </p>
+
+        <button class="upload-btn">
+            Выбрать файл
+        </button>
+
+    </div>
+
+    <div class="reports">
+
+        <h2>Последние отчёты</h2>
+
+        <table>
+
+            <tr>
+                <td>Inferno</td>
+                <td>09.06.2026</td>
+                <td class="status">Готово</td>
+            </tr>
+
+            <tr>
+                <td>Mirage</td>
+                <td>08.06.2026</td>
+                <td class="status">Готово</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
